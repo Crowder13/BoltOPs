@@ -38,10 +38,70 @@ def hc_combine_norm(
     hc_count: int,
 ) -> tuple[torch.Tensor, torch.Tensor]:
     """Fused HyperConnection gated-residual combine + grouped Gemma RMSNorm."""
-    from boltops.generic.triton.hc_combine_norm import hc_combine_norm as impl
+    from boltops.generic.triton.hc_combine import hc_combine_norm as impl
 
     return impl(
         residual, block_output, injection_logits, norm_weight, eps, hc_count
+    )
+
+
+def hc_combine_and_mix(
+    block_output: torch.Tensor,
+    hidden_states: torch.Tensor,
+    prev_injection: torch.Tensor,
+    norm_weight: torch.Tensor,
+    w_down_inject: torch.Tensor,
+    w_up: torch.Tensor,
+    eps: float = 1e-6,
+    hc_count: int = 4,
+    use_combine: bool = True,
+    out_hidden_states: torch.Tensor | None = None,
+    out_block_input: torch.Tensor | None = None,
+    out_new_injection: torch.Tensor | None = None,
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor | None]:
+    """Fused HyperConnection gated-residual ``combine_and_mix``."""
+    from boltops.generic.triton.hc_combine import hc_combine_and_mix as impl
+
+    return impl(
+        block_output,
+        hidden_states,
+        prev_injection,
+        norm_weight,
+        w_down_inject,
+        w_up,
+        eps=eps,
+        hc_count=hc_count,
+        use_combine=use_combine,
+        out_hidden_states=out_hidden_states,
+        out_block_input=out_block_input,
+        out_new_injection=out_new_injection,
+    )
+
+
+def hc_mix(
+    hidden_states: torch.Tensor,
+    norm_weight: torch.Tensor,
+    w_down_inject: torch.Tensor,
+    w_up: torch.Tensor,
+    eps: float = 1e-6,
+    hc_count: int = 4,
+    use_combine: bool = True,
+    out_block_input: torch.Tensor | None = None,
+    out_new_injection: torch.Tensor | None = None,
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor | None]:
+    """Fused HyperConnection gated-residual ``mix``."""
+    from boltops.generic.triton.hc_combine import hc_mix as impl
+
+    return impl(
+        hidden_states,
+        norm_weight,
+        w_down_inject,
+        w_up,
+        eps=eps,
+        hc_count=hc_count,
+        use_combine=use_combine,
+        out_block_input=out_block_input,
+        out_new_injection=out_new_injection,
     )
 
 
@@ -87,5 +147,7 @@ __all__ = [
     "causal_conv1d_fn",
     "causal_conv1d_update",
     "fused_mamba_state_scatter_with_mask",
+    "hc_combine_and_mix",
     "hc_combine_norm",
+    "hc_mix",
 ]

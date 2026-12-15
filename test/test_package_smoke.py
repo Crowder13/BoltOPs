@@ -18,6 +18,9 @@ from boltops.fused_moe import (
 from boltops.generic import (
     attn_res,
     fused_mamba_state_scatter_with_mask,
+    hc_combine_and_mix,
+    hc_combine_norm,
+    hc_mix,
 )
 from boltops.qsa import (
     expand_qsa_block_indices,
@@ -109,6 +112,9 @@ def test_version():
 
 def test_operator_package_exports():
     assert callable(attn_res)
+    assert callable(hc_combine_and_mix)
+    assert callable(hc_combine_norm)
+    assert callable(hc_mix)
     assert callable(triton_mqa_logits)
     assert callable(qsa_mqa_paged)
     assert callable(qsa_select_paged_tokens)
@@ -186,6 +192,9 @@ def test_root_package_does_not_reexport_operators():
     assert boltops.__all__ == ["__version__"]
     for name in (
         "attn_res",
+        "hc_combine_and_mix",
+        "hc_combine_norm",
+        "hc_mix",
         "fused_mamba_state_scatter_with_mask",
         "fused_experts",
         "moe_activation",

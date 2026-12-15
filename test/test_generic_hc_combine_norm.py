@@ -16,7 +16,7 @@ import torch
 pytest.importorskip("triton")
 
 from boltops.generic import hc_combine_norm  # noqa: E402
-from boltops.generic.triton.hc_combine_norm import (  # noqa: E402
+from boltops.generic.triton.hc_combine import (  # noqa: E402
     _MIN_ROW_TOKENS,
     _hc_combine_norm,
     _hc_combine_norm_row_split,
