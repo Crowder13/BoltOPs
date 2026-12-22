@@ -101,6 +101,7 @@ packages = [
     "boltops.mhc.tilelang.kernels",
     "boltops.mhc.tilelang.kernels.common",
     "boltops.mhc.tilelang.kernels.gfx946",
+    "boltops.mhc.triton",
     "boltops.ihc",
     "boltops.ihc.tilelang",
     "boltops.ihc.tilelang.configs",

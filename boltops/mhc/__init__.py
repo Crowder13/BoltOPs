@@ -45,6 +45,23 @@ def hc_split_sinkhorn(
     )
 
 
+def hc_mix_stats_sinkhorn_bf16x3(
+    x: torch.Tensor,
+    weight_parts,
+    scale: torch.Tensor,
+    base: torch.Tensor,
+    sinkhorn_iters: int,
+    rms_eps: float,
+    hc_eps: float,
+    hc_mult: int = 4,
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    from .triton.hc_mix_stats_sinkhorn_bf16x3 import (
+        hc_mix_stats_sinkhorn_bf16x3 as impl,
+    )
+
+    return impl(x, weight_parts, scale, base, sinkhorn_iters, rms_eps, hc_eps, hc_mult)
+
+
 def mhc_pre_big_fuse(
     residual: torch.Tensor,
     fn: torch.Tensor,
@@ -152,6 +169,7 @@ def mhc_fused_tilelang(
 
 
 __all__ = [
+    "hc_mix_stats_sinkhorn_bf16x3",
     "hc_split_sinkhorn",
     "mhc_fused_tilelang",
     "mhc_post_fwd",

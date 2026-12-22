@@ -93,6 +93,7 @@ from boltops.step4_dsa import (
     triton_topk_select_and_pack,
 )
 from boltops.mhc import (
+    hc_mix_stats_sinkhorn_bf16x3,
     hc_split_sinkhorn,
     mhc_fused_tilelang,
     mhc_post_fwd,
@@ -142,6 +143,7 @@ def test_operator_package_exports():
     assert callable(moe_activation_output_size)
     assert callable(normalize_moe_activation)
     assert callable(hc_split_sinkhorn)
+    assert callable(hc_mix_stats_sinkhorn_bf16x3)
     assert callable(mhc_fused_tilelang)
     assert callable(mhc_post_fwd)
     assert callable(mhc_pre_big_fuse)
