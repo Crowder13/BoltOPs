@@ -21,6 +21,8 @@ from boltops.generic import (
     hc_combine_and_mix,
     hc_combine_norm,
     hc_mix,
+    swiglu_bwd,
+    swiglu_fwd,
 )
 from boltops.qsa import (
     expand_qsa_block_indices,
@@ -180,6 +182,16 @@ def test_operator_package_exports():
     assert callable(triton_sparse_attention_prefill)
     assert callable(triton_sparse_attention_decode)
     assert callable(triton_merge_split_states)
+
+
+def test_swiglu_package_exports():
+    import boltops
+    import boltops.generic as generic
+
+    for op in (swiglu_fwd, swiglu_bwd):
+        assert callable(op)
+        assert op.__name__ in generic.__all__
+        assert not hasattr(boltops, op.__name__)
 
 
 def test_sparse_gqa_is_no_longer_nested_under_fa():
