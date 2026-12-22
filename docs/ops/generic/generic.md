@@ -2,7 +2,8 @@
 
 Generic 用于归类不属于 Gemm、MoE、KDA 等专用系列的通用融合算子。目前包含
 注意力残差融合、HyperConnection 残差更新与多流混合、带 mask 的 Mamba state
-scatter、causal conv1d（fwd + update，统一入口 + SGLang/vLLM 双 port）。
+scatter、causal conv1d（fwd + update，统一入口 + SGLang/vLLM 双 port），以及
+训练用 SwiGLU（前向和反向）。
 
 公开 API 统一从 `boltops.generic` 导入：
 
@@ -15,6 +16,8 @@ from boltops.generic import (
     hc_combine_and_mix,
     hc_combine_norm,
     hc_mix,
+    swiglu_bwd,
+    swiglu_fwd,
 )
 ```
 
@@ -29,6 +32,7 @@ from boltops.generic import (
 | `hc_combine_norm` | 门控残差更新 + 分组 Gemma RMSNorm，返回残差和归一化结果 | `boltops.generic` | Triton | [HC Combine](hc_combine.md) |
 | `hc_combine_and_mix` | 更新残差、归一化并完成低秩投影与多流混合 | `boltops.generic` | Triton | [HC Combine](hc_combine.md) |
 | `hc_mix` | 不更新残差，直接归一化并混合已有残差流 | `boltops.generic` | Triton | [HC Combine](hc_combine.md) |
+| `swiglu_fwd` / `swiglu_bwd` | 无 bias 的 SwiGLU 前向、无权 / router 带权反向，可选 clamp | `boltops.generic` | Triton | [SwiGLU](swiglu.md) |
 
 ## 接口与实现边界
 

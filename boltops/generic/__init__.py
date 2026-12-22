@@ -119,6 +119,35 @@ def fused_mamba_state_scatter_with_mask(
     return impl(dst, src, dst_indices_raw, step_indices_raw)
 
 
+def swiglu_fwd(
+    x: torch.Tensor,
+    weights: torch.Tensor | None = None,
+    clamp: float | None = None,
+) -> torch.Tensor:
+    """Apply bias-free SwiGLU to ``[..., 2F]``, optionally scaling each row."""
+    from boltops.generic.triton.swiglu import swiglu_fwd as impl
+
+    return impl(x, weights, clamp)
+
+
+def swiglu_bwd(
+    grad: torch.Tensor,
+    x: torch.Tensor,
+    out_dtype: torch.dtype | None = None,
+    weights: torch.Tensor | None = None,
+    clamp: float | None = None,
+    *,
+    clamp_includes_boundaries: bool | None = None,
+) -> torch.Tensor | tuple[torch.Tensor, torch.Tensor]:
+    """Return ``dx`` or ``(dx, dw)``; clamp boundaries default to PyTorch's rule."""
+    from boltops.generic.triton.swiglu import swiglu_bwd as impl
+
+    return impl(
+        grad, x, out_dtype, weights, clamp,
+        clamp_includes_boundaries=clamp_includes_boundaries,
+    )
+
+
 _CAUSAL_CONV1D_EXPORTS = frozenset(
     {
         "causal_conv1d_fn",
@@ -150,4 +179,6 @@ __all__ = [
     "hc_combine_and_mix",
     "hc_combine_norm",
     "hc_mix",
+    "swiglu_bwd",
+    "swiglu_fwd",
 ]
