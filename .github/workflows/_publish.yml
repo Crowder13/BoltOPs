@@ -23,6 +23,10 @@ on:
 
 permissions:
   contents: read
+  # CIUpload --record 按 commit 查询关联 PR（只读）
+  pull-requests: read
+  # CIUpload --record 读取 Actions run/artifact 中的 JUnit 报告（只读）
+  actions: read
 
 jobs:
   publish:
@@ -67,6 +71,9 @@ jobs:
           path: output
           merge-multiple: true
       - name: Verify and publish nightly wheels
+        env:
+          # CIUpload --record 取 PR 测试报告用（只读），无此变量会降级为未验证
+          GITHUB_TOKEN: ${{ github.token }}
         run: bash .github/scripts/publish.sh
       - name: Upload published wheels
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

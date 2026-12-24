@@ -18,6 +18,10 @@ on:
 
 permissions:
   contents: read
+  # CIUpload --record 按 commit 查询关联 PR（只读）
+  pull-requests: read
+  # CIUpload --record 读取 Actions run/artifact 中的 JUnit 报告（只读）
+  actions: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
